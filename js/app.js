@@ -1,35 +1,43 @@
+/* Supabase HANYA untuk: cek login, catat download (RPC tpl_download), dan tombol akun di topbar. Daftar template statis. */
 (function(){
 var C=window.TPL_CONFIG,sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
-var T={sb:sb,C:C};
-T.$=function(s,r){return(r||document).querySelector(s)};
-T.esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-T.date=function(d){try{return new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+var en=/^en/i.test(document.documentElement.lang||"");
+var L=en?{wait:"Preparing…",fail:"Download failed: ",login:"Log in",out:"Log out",note:"Free. Log in to download."}
+        :{wait:"Menyiapkan…",fail:"Gagal mengunduh: ",login:"Masuk",out:"Keluar",note:"Gratis. Wajib masuk untuk mengunduh."};
+var T=window.T={sb:sb,en:en,L:L};
 T.q=function(k){return new URLSearchParams(location.search).get(k)};
-T.here=function(){return location.pathname.split('/').pop()+location.search};
-T.safeNext=function(n){return n&&/^[A-Za-z0-9_.\-]+\.html(\?[\w=&.%\-]*)?$/.test(n)?n:'index.html'};
+T.safeNext=function(n){return n&&/^\/[A-Za-z0-9_.\-\/]*(\?[\w=&.%@\-]*)?$/.test(n)&&n.indexOf("//")!==0?n:(en?"/en/":"/")};
 T.session=function(){return sb.auth.getSession().then(function(r){return r.data.session})};
-T.header=function(){
-  var h=document.getElementById('hdr');if(!h)return;
-  h.innerHTML='<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="assets/favicon.svg" alt="" width="26" height="26"><span>GoWith<b>DME</b> Template</span></a><nav class="main"><a class="l" href="index.html">Template</a><a class="l" href="patch.html">Patch notes</a><a class="l opt" href="'+T.esc(C.BLOG_SITE)+'">Blog</a><span id="au"></span></nav></div></header>';
-  T.session().then(paint);sb.auth.onAuthStateChange(function(_e,s){paint(s)});
-  function paint(s){var a=document.getElementById('au');if(!a)return;
-    if(s){a.innerHTML='<button class="btn sm" type="button">Keluar</button>';a.firstChild.onclick=function(){sb.auth.signOut().then(function(){location.reload()})}}
-    else a.innerHTML='<a class="btn p sm" href="login.html?next='+encodeURIComponent(T.here())+'">Masuk</a>'}
-};
-T.footer=function(){var f=document.getElementById('ftr');if(f)f.innerHTML='<footer><div class="wrap"><span>© 2026 GoWithDME</span><span><a href="'+T.esc(C.MAIN_SITE)+'">gowithdme.com</a> · <a href="'+T.esc(C.BLOG_SITE)+'">blog</a> · <a href="'+T.esc(C.MAIN_SITE)+'/id/terms">Syarat</a> · <a href="'+T.esc(C.MAIN_SITE)+'/id/privacy">Privasi</a></span></div></footer>'};
-T.latest=function(vs){return(vs||[]).filter(function(v){return v.is_latest})[0]||(vs||[])[0]};
-T.download=function(v,btn){
+T.loginUrl=function(next){return "/login.html?next="+encodeURIComponent(next)};
+T.download=function(btn){
+  var slug=btn.dataset.slug,ver=btn.dataset.ver,self=location.pathname;
   return T.session().then(function(s){
-    if(!s){location.href='login.html?next='+encodeURIComponent('t.html?s='+encodeURIComponent(v.slug)+'&dl='+v.id);return}
-    if(btn)btn.disabled=true;
-    return sb.rpc('tpl_download',{p_version:v.id}).then(function(r){
+    if(!s){location.href=T.loginUrl(self+"?dl="+slug+"@"+ver);return}
+    var old=btn.textContent;btn.disabled=true;btn.textContent=L.wait;
+    return sb.rpc("tpl_download",{p_slug:slug,p_version:ver}).then(function(r){
       if(r.error)throw r.error;
-      return sb.storage.from('templates').createSignedUrl(r.data,120,{download:true})
+      return sb.storage.from("templates").createSignedUrl(r.data,120,{download:true})
     }).then(function(r){
       if(r.error)throw r.error;
-      var a=document.createElement('a');a.href=r.data.signedUrl;a.download='';document.body.appendChild(a);a.click();a.remove()
-    }).catch(function(e){alert('Gagal mengunduh: '+(e.message||e))}).then(function(){if(btn)btn.disabled=false})
+      var a=document.createElement("a");a.href=r.data.signedUrl;a.download="";document.body.appendChild(a);a.click();a.remove()
+    }).catch(function(e){alert(L.fail+(e.message||e))}).then(function(){btn.disabled=false;btn.textContent=old})
   })
 };
-window.T=T;
+function boot(){
+  var btns=[].slice.call(document.querySelectorAll("[data-dl]"));
+  btns.forEach(function(b){b.addEventListener("click",function(){T.download(b)})});
+  // balik dari login (atau datang dari tombol di gowithdme.com): download langsung jalan
+  var dl=T.q("dl");
+  if(dl){history.replaceState(null,"",location.pathname);
+    var p=dl.split("@"),b=btns.filter(function(x){return x.dataset.slug===p[0]&&x.dataset.ver===p[1]})[0];
+    if(b)T.download(b)}
+  // tombol akun di topbar
+  T.session().then(function(s){
+    [].forEach.call(document.querySelectorAll("#tbAccBtn,.mm-login"),function(a){
+      var span=a.querySelector("span");
+      if(s){a.setAttribute("href","#");if(span)span.textContent=L.out;else a.lastChild.textContent=L.out;
+        a.addEventListener("click",function(e){e.preventDefault();sb.auth.signOut().then(function(){location.reload()})})}
+      else a.setAttribute("href",T.loginUrl(location.pathname+location.search.replace(/[?&]dl=[^&]*/,"")))})})
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();

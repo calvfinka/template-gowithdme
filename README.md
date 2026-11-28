@@ -1,20 +1,20 @@
-# template.gowithdme.com
+# template.gowithdme.com (v2, Opsi A: statis)
 
-Situs statis (HTML + JS vanilla + Supabase) untuk template Blogger GoWithDME. Terpisah dari repo blog.
+Halaman memakai HTML + CSS asli gowithdme.com/id|en/template (GWM Magazine v10.2). Daftar template ada di kode (statis).
+Supabase HANYA untuk login dan catatan download (fungsi `tpl_download`).
 
-- `index.html` daftar template · `t.html?s=<slug>` detail · `patch.html?s=<slug>&v=<versi>` patch notes
-- `login.html` masuk/daftar (email + Google) · `admin.html` upload versi baru (khusus admin)
-- `supabase/schema_template.sql` tabel, RLS, RPC `tpl_download`, bucket privat `templates`
-- `supabase/seed_gowithdme_majalah.sql` + `seed/gowithdme-majalah-v10.2.xml` isi awal
+- `/` dan `/en/` daftar · `/gwm-majalah.html` dan `/en/gwm-majalah.html` detail · `/patch.html` patch notes
+- `/login.html` · `/admin.html` (upload file versi baru, khusus admin)
+- `supabase/schema_template.sql` · `seed/gwm-majalah-v10.2.xml` · `patch-gowithdme-main/apply.py`
 
 ## Setup sekali
-1. Supabase SQL Editor (proyek yang sama dengan gowithdme.com): jalankan `supabase/schema_template.sql`.
-2. Storage > bucket `templates` > upload `seed/gowithdme-majalah-v10.2.xml` ke path `gowithdme-majalah/v10.2.xml`, lalu jalankan `supabase/seed_gowithdme_majalah.sql`.
-3. Supabase > Authentication > URL Configuration: tambahkan `https://template.gowithdme.com/**` ke Redirect URLs (wajib agar Google login dan konfirmasi email kembali ke sini).
-4. Isi URL preview live di `admin.html` (Template baru / ubah info, slug `gowithdme-majalah`).
+1. SQL Editor Supabase: jalankan `supabase/schema_template.sql` (aman diulang).
+2. Storage > bucket `templates` (dibuat oleh SQL, privat) > upload `seed/gwm-majalah-v10.2.xml` ke path persis `gwm-majalah/v10.2.xml`.
+3. Authentication > URL Configuration > Redirect URLs: tambah `https://template.gowithdme.com/**`.
 
-## Rilis versi baru
-Buka `/admin.html` > Rilis versi baru > pilih template, isi versi, perubahan, file .xml. URL halaman tidak berubah; versi baru otomatis jadi "Terbaru".
+## Rilis versi baru (URL tidak berubah)
+1. `/admin.html`: pilih template, isi versi (mis. 10.3), upload .xml.
+2. Di `gwm-majalah.html` dan `en/gwm-majalah.html` ganti `data-ver="10.2"` pada tombol Download jadi versi baru; tambahkan blok versi di `patch.html` dan `en/patch.html`; commit dan push.
 
-## Data download / notifikasi update
-Tabel `tpl_downloads` (user, template, versi, waktu). Daftar user yang belum memakai versi terbaru: `select * from tpl_update_targets;` (SQL Editor).
+## Siapa yang belum update
+`select * from tpl_update_targets('gwm-majalah','10.2');`

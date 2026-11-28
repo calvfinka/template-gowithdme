@@ -1,0 +1,15 @@
+/* Tambahan kecil di atas CSS situs utama: form login/admin dan tombol download. Memakai variabel style.css. */
+.tb-c,.tb-loc,.tb-msg,.tb-cta{display:none!important}
+.tpl .tpl-btn{cursor:pointer;font-family:inherit}
+.tpl .tpl-btn[disabled]{opacity:.6;cursor:wait}
+.tpl-form{max-width:420px;margin:0 auto}
+.tpl-form label{display:block;font-weight:600;font-size:13px;margin:14px 0 4px}
+.tpl-form input,.tpl-form select,.tpl-form textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.tpl-form input:focus,.tpl-form select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.tpl-form .tpl-btn{width:100%;margin-top:12px}
+.tpl-tabs{display:flex;gap:8px;margin:14px 0}.tpl-tabs .tpl-btn{margin:0;flex:1}
+.tpl-tabs .on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tpl-msg{min-height:22px;margin:10px 0 0;font-size:14px}.tpl-msg.err{color:var(--err)}.tpl-msg.ok{color:var(--ok)}
+.tpl-or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:14px 0 0}.tpl-or:before,.tpl-or:after{content:"";flex:1;height:1px;background:var(--line)}
+.tpl-ver h2{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.tpl-ver h2 small{font-size:13px;font-weight:500;color:var(--mute)}
+.tpl-code{display:block;white-space:pre-wrap;word-break:break-all;background:var(--hover);border-radius:10px;padding:10px 12px;font:12.5px/1.5 'JetBrains Mono',monospace}
