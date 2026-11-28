@@ -1,0 +1,41 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin Template | GoWithDME</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"><link rel="stylesheet" href="css/style.css"></head><body><div id="hdr"></div>
+<main class="wrap"><section class="hero"><h1>Admin template</h1><p id="st">Memeriksa akses…</p></section>
+<div id="ad" hidden>
+<div class="panel"><h2>Rilis versi baru</h2><p class="muted">URL halaman template tidak berubah. Versi baru otomatis jadi "Terbaru".</p>
+<label for="rt">Template</label><select id="rt"></select>
+<div class="row2"><div><label for="rv">Versi (mis. 10.3)</label><input id="rv"></div><div><label for="rd">Tanggal rilis</label><input id="rd" type="date"></div></div>
+<label for="rc">Perubahan (satu baris = satu poin)</label><textarea id="rc"></textarea>
+<label for="rf">File template (.xml)</label><input id="rf" type="file" accept=".xml,text/xml,application/xml">
+<div class="msg" id="m1" role="status"></div><button class="btn p" id="b1" type="button">Upload dan rilis</button></div>
+<div class="panel"><h2>Template baru / ubah info</h2><p class="muted">Slug sudah ada = info diperbarui. Kosongkan kolom yang tidak ingin diubah tidak didukung; isi lengkap.</p>
+<div class="row2"><div><label for="ns">Slug (huruf kecil-dan-strip)</label><input id="ns"></div><div><label for="nn">Nama</label><input id="nn"></div></div>
+<label for="nt">Tagline</label><input id="nt"><label for="nd">Deskripsi</label><textarea id="nd"></textarea>
+<label for="nu">URL preview live</label><input id="nu" type="url">
+<label for="nf">Fitur (satu baris satu poin)</label><textarea id="nf"></textarea>
+<label for="ni">URL screenshot (satu baris satu URL, boleh assets/...)</label><textarea id="ni"></textarea>
+<div class="msg" id="m2" role="status"></div><button class="btn p" id="b2" type="button">Simpan template</button></div>
+</div></main><div id="ftr"></div>
+<div id="ftr"></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="js/config.js"></script><script src="js/app.js"></script>
+<script>
+T.header();T.footer();
+var lines=function(s){return s.split("\n").map(function(x){return x.trim()}).filter(Boolean)},sel=T.$("#rt");
+function say(id,t,c){var e=T.$(id);e.className="msg "+(c||"");e.textContent=t}
+function load(){return T.sb.from("tpl_templates").select("id,slug,name").order("name").then(function(r){sel.innerHTML=(r.data||[]).map(function(t){return "<option value="+t.id+" data-s="+T.esc(t.slug)+">"+T.esc(t.name)+"</option>"}).join("")})}
+T.session().then(function(s){
+ if(!s){location.replace("login.html?next=admin.html");return}
+ T.sb.rpc("is_admin").then(function(r){if(r.data!==true){T.$("#st").textContent="Akun ini bukan admin.";return}
+  T.$("#st").textContent="Masuk sebagai admin.";T.$("#ad").hidden=false;T.$("#rd").value=new Date().toISOString().slice(0,10);load()})});
+T.$("#b1").onclick=function(){
+ var o=sel.options[sel.selectedIndex],f=T.$("#rf").files[0],v=T.$("#rv").value.trim();
+ if(!o||!v||!f){say("#m1","Pilih template, isi versi, dan pilih file.","err");return}
+ if(!/^[0-9A-Za-z.\-]+$/.test(v)){say("#m1","Versi hanya angka, huruf, titik, strip.","err");return}
+ var path=o.dataset.s+"/v"+v+".xml";this.disabled=true;say("#m1","Mengunggah…");var b=this;
+ T.sb.storage.from("templates").upload(path,f,{upsert:false,contentType:"application/xml"}).then(function(u){
+  if(u.error)throw u.error;
+  return T.sb.from("tpl_versions").insert({template_id:o.value,version:v,released_at:T.$("#rd").value,changelog:lines(T.$("#rc").value),file_path:path,file_size:f.size})
+ }).then(function(i){if(i.error)throw i.error;say("#m1","Versi v"+v+" dirilis.","ok")}).catch(function(e){say("#m1",e.message||String(e),"err")}).then(function(){b.disabled=false})};
+T.$("#b2").onclick=function(){
+ var slug=T.$("#ns").value.trim();if(!/^[a-z0-9-]+$/.test(slug)||!T.$("#nn").value.trim()){say("#m2","Slug (a-z, 0-9, strip) dan nama wajib.","err");return}
+ T.sb.from("tpl_templates").upsert({slug:slug,name:T.$("#nn").value.trim(),tagline:T.$("#nt").value.trim(),description:T.$("#nd").value.trim(),demo_url:T.$("#nu").value.trim()||null,features:lines(T.$("#nf").value),screenshots:lines(T.$("#ni").value),published:true},{onConflict:"slug"}).then(function(r){
+  if(r.error)say("#m2",r.error.message,"err");else{say("#m2","Tersimpan.","ok");load()}})};
+</script></body></html>
