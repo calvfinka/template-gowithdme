@@ -24,13 +24,13 @@ T.download=function(btn){
   })
 };
 function boot(){
-  var btns=[].slice.call(document.querySelectorAll("[data-dl]"));
-  btns.forEach(function(b){b.addEventListener("click",function(){T.download(b)})});
+  /* delegasi: tombol yang dibuat dari data Supabase ikut berfungsi */
+  document.addEventListener("click",function(e){var b=e.target.closest("[data-dl]");if(b&&!b.disabled)T.download(b)});
   // balik dari login (atau datang dari tombol di gowithdme.com): download langsung jalan
   var dl=T.q("dl");
   if(dl){history.replaceState(null,"",location.pathname);
-    var p=dl.split("@"),b=btns.filter(function(x){return x.dataset.slug===p[0]&&x.dataset.ver===p[1]})[0];
-    if(b)T.download(b)}
+    (window.TPL_READY||Promise.resolve()).then(function(){var p=dl.split("@"),b=[].filter.call(document.querySelectorAll("[data-dl]"),function(x){return x.dataset.slug===p[0]&&x.dataset.ver===p[1]})[0];
+    if(b)T.download(b)})}
   // tombol akun di topbar
   T.session().then(function(s){
     [].forEach.call(document.querySelectorAll("#tbAccBtn,.mm-login"),function(a){

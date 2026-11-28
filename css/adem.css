@@ -1,0 +1,13 @@
+/* Palet adem GoWithDME. Dimuat paling akhir. */
+:root:root{--bg:#F7F7F2;--side:#EEF0E8;--field:#EFF0EA;--hover:#EBEEE5;--line:#E8E8E0;--ink:#1A1A1A;--mute:#5A5A5A;--accent:#1A3C34;--accent-ink:#fff;--brand:#1A3C34;--brand-ink:#fff;--sage:#E3EBDD;--sage-ink:#36513C;--card:#fff;--bar:rgba(255,255,255,.82)}
+:root:root[data-theme="dark"]{--bg:#101613;--side:#161E1A;--field:#1B2420;--hover:#202A25;--line:#2A352F;--ink:#EDEFEA;--mute:#A9B2AC;--accent:#A8CBB3;--accent-ink:#10211C;--brand:#A8CBB3;--brand-ink:#10211C;--sage:#233329;--sage-ink:#C3D8C4;--card:#17201B;--bar:rgba(16,22,19,.82)}
+body{background:var(--bg)}
+body .topbar{background:var(--bar);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);box-shadow:none}
+.tpl .tpl-hero h1{letter-spacing:-.02em;color:var(--ink)}
+.tpl .tpl-eyebrow{display:inline-block;background:var(--sage);color:var(--sage-ink);padding:5px 12px;border-radius:999px;letter-spacing:0}
+.tpl section{margin-top:28px}
+.tpl .tpl-btn{border-radius:999px;background:var(--card)}
+.tpl .tpl-btn-pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tpl .tpl-card,.tpl .tpl-ver,.tpl .tpl-steps li,.tpl .tpl-q{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px rgba(26,60,52,.05)}
+.tpl .tpl-ver{padding:4px 18px 8px;margin-top:14px}
+.tpl .tpl-ver ul{white-space:normal}

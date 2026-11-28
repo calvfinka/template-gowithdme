@@ -2,9 +2,9 @@
    beranda portal (pencarian besar, ticker, pintasan, banner berputar, tab topik, panel kanan).
    Dimuat setelah adaptive.css. Semua warna lewat variabel tema sehingga terang/gelap ikut otomatis. */
 :root{--bh:60px;--svc:0px;
-  --c1:#0E5A46;--c2:#E4501A;--c3:#B97A00;--c4:#2F6FDE;--c5:#7A4DD8;--c6:#D6336C}
-:root[data-theme="dark"]{--c1:#4FC9A4;--c2:#FF7A45;--c3:#F5B416;--c4:#6AA2FF;--c5:#A98BFF;--c6:#FF7FA8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c1:#4FC9A4;--c2:#FF7A45;--c3:#F5B416;--c4:#6AA2FF;--c5:#A98BFF;--c6:#FF7FA8}}
+  --c1:#0E5A46;--c2:#1A3C34;--c3:#B97A00;--c4:#2F6FDE;--c5:#7A4DD8;--c6:#D6336C}
+:root[data-theme="dark"]{--c1:#4FC9A4;--c2:#9DBFA8;--c3:#A3B58A;--c4:#6AA2FF;--c5:#A98BFF;--c6:#FF7FA8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c1:#4FC9A4;--c2:#9DBFA8;--c3:#A3B58A;--c4:#6AA2FF;--c5:#A98BFF;--c6:#FF7FA8}}
 
 /* ================= HEADER: strip layanan + baris utama ================= */
 .topbar{display:block;height:auto;padding:0;top:calc(-1*var(--svc));border-bottom:1px solid var(--line)}
@@ -63,7 +63,7 @@ body.mm-open{overflow:hidden}
 body.nv-in .mm-login{display:none!important}body.nv-in .mm-me{display:flex!important}
 /* titik penanda di tombol tiga garis: pesan belum dibaca / ajakan menunggu */
 .mm-ico{position:relative}
-.mm-ico[data-m="1"]::after,.mm-ico[data-a="1"]::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#E4501A;box-shadow:0 0 0 2px var(--bg)}
+.mm-ico[data-m="1"]::after,.mm-ico[data-a="1"]::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#1A3C34;box-shadow:0 0 0 2px var(--bg)}
 @keyframes mmDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 html:not([data-tier="low"]) .mm:not([hidden]) .mm-in{animation:mmDrop .18s var(--ease)}
 @media (prefers-reduced-motion:reduce){.mm-in{animation:none!important}}
