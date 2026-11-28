@@ -1,0 +1,34 @@
+/* Hanya komponen khusus Template. Token, header, sidebar, kartu, footer berasal dari docs.css. */
+.tpl .legal{max-width:760px}
+.hero .lead{margin-bottom:0}
+.tpl section{margin-top:30px}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.tpl-card.card p{margin:0}
+.tpl-card h3{margin:0;font-size:18px}
+.tpl-card p{color:var(--desc);font-size:14px;line-height:1.65}
+.tpl-card picture img{border:1px solid var(--line)}
+.tpl-3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tpl-3 .tpl-card,.tpl-ver,.tpl-steps li,.tpl-q,.tpl-form{border:1px solid var(--cb);border-radius:16px;padding:18px 20px}
+.tpl-cta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.tpl-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 15px var(--f);text-decoration:none;cursor:pointer}
+.tpl-btn:hover{background:var(--hover)}
+.tpl-btn-pri,.tpl-btn-pri:hover,.tpl-tabs .on{background:var(--brand);border-color:transparent;color:var(--brand-ink)}
+.tpl-btn-pri:hover{filter:brightness(1.08)}
+.tpl-btn:disabled{opacity:.6}
+.tpl-meta,.tpl-chg{color:var(--mute);font-size:13.5px;margin:4px 0}
+.tpl-chg summary{cursor:pointer;color:var(--brand);font-weight:600}
+.tpl-ver{margin-top:14px}.tpl-ver h2{margin:0 0 8px}
+.tpl-steps{list-style:none;padding:0;display:grid;gap:12px}
+.tpl-q{margin-bottom:10px;padding:12px 18px}.tpl-q summary{cursor:pointer;font-weight:700}
+.tpl-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px}.tpl-fig{margin:0}
+.tpl-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.tpl-form{display:flex;flex-direction:column;gap:10px;max-width:420px}
+.tpl-form input{height:46px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--side);color:var(--ink);font:16px var(--f)}
+.tpl-form label{font-weight:700;font-size:14px}
+.tpl-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tpl-or{text-align:center;color:var(--mute);font-size:13px}
+.tpl-msg.err{color:var(--err)}.tpl-msg.ok{color:var(--ok)}
+.acc{width:auto;padding:0 12px;font:700 13.5px var(--f)}
+button.top-link{background:none;border:0;font-family:var(--f);cursor:pointer}
+@media(max-width:520px){.logo .w{font-size:15px}.cta-full,.tpl-form .tpl-btn{width:100%}}
+@media(max-width:400px){.top-link{display:none!important}}
