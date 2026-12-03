@@ -23,7 +23,8 @@ declare pth text;
 begin
   if auth.uid() is null then raise exception 'login_required'; end if;
   if p_slug !~ '^[a-z0-9-]+$' or p_version !~ '^[0-9A-Za-z.-]+$' then raise exception 'bad_request'; end if;
-  pth := p_slug||'/v'||p_version||'.xml';
+  select file_path into pth from public.tpl_versions where slug=p_slug and version=p_version;
+  if pth is null then pth := p_slug||'/v'||p_version||'.xml'; end if;
   if not exists(select 1 from storage.objects where bucket_id='templates' and name=pth) then raise exception 'file_not_found'; end if;
   insert into tpl_downloads(user_id,slug,version) values(auth.uid(),p_slug,p_version);
   return pth;
