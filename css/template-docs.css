@@ -32,3 +32,5 @@
 button.top-link{background:none;border:0;font-family:var(--f);cursor:pointer}
 @media(max-width:520px){.logo .w{font-size:15px}.cta-full,.tpl-form .tpl-btn{width:100%}}
 @media(max-width:400px){.top-link{display:none!important}}
+
+.tpl-fig figcaption{margin-top:6px;font-size:12px;color:var(--mute);text-align:center}.tpl-fig a{display:block}

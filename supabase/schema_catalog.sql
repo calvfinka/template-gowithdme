@@ -11,3 +11,9 @@ drop policy if exists tpl_img_admin_ins on storage.objects;
 create policy tpl_img_admin_ins on storage.objects for insert to authenticated with check (bucket_id='tpl-images' and public.is_admin());
 drop policy if exists tpl_img_admin_sel on storage.objects;
 create policy tpl_img_admin_sel on storage.objects for select to authenticated using (bucket_id='tpl-images' and public.is_admin());
+
+-- Pratinjau halaman produk (diatur dari admin > Penjualan Template > Produk & harga)
+alter table public.tpl_products add column if not exists previews jsonb not null default '[]'::jsonb;
+alter table public.tpl_products drop constraint if exists tpl_products_previews_chk;
+alter table public.tpl_products add constraint tpl_products_previews_chk
+  check (jsonb_typeof(previews)='array' and jsonb_array_length(previews)<=8 and length(previews::text)<=8000);

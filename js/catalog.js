@@ -8,6 +8,21 @@ function safe(u){return /^(https:\/\/|\/(?!\/))/.test(u||"")?u:""}
 function rp(n){return "Rp"+Number(n).toLocaleString("id-ID")}
 function page(p){return p.slug==="gwm-drama"?pre+"gwm-drama.html":pre+"produk.html?slug="+encodeURIComponent(p.slug)}
 function picture(p){var i=el("img");i.src=safe(p.image_url);i.alt=p.name;i.loading="lazy";i.style.cssText="width:100%;height:auto;border-radius:10px";return i}
+/* Pratinjau dari kolom tpl_products.previews ([{url,caption,sort}]). Bila kosong, gambar bawaan di HTML tetap tampil. */
+function shots(p){var a=p&&p.previews;if(!Array.isArray(a))return[];
+  return a.filter(function(x){return x&&safe(x.url)}).sort(function(x,y){return(x.sort||0)-(y.sort||0)}).slice(0,8)}
+function gallery(box,p){
+  var l=shots(p);if(!l.length)return false;
+  box.textContent="";
+  l.forEach(function(x){
+    var f=el("figure","tpl-fig"),a=link("",x.url),i=el("img"),cap=String(x.caption||"").slice(0,80);
+    a.target="_blank";a.rel="noopener";
+    i.src=x.url;i.alt=cap||p.name;i.loading="lazy";i.decoding="async";i.style.cssText="width:100%;height:auto";
+    a.appendChild(i);f.appendChild(a);if(cap)f.appendChild(el("figcaption","",cap));box.appendChild(f)});
+  var n=box.parentNode&&box.parentNode.querySelector("[data-previews-note]");if(n)n.hidden=true;
+  return true}
+function shotsAll(rows){[].forEach.call(document.querySelectorAll("[data-previews]"),function(b){
+  var p=rows.filter(function(x){return x.slug===b.getAttribute("data-previews")})[0];if(p)gallery(b,p)})}
 function buyText(p){return p.price_idr>0?(en?"Buy ":"Beli ")+rp(p.price_idr):(en?"View":"Lihat")}
 function buyUrl(p){return p.price_idr>0?pre+"beli.html?slug="+encodeURIComponent(p.slug):page(p)}
 function card(p){
@@ -40,7 +55,9 @@ function detail(box,rows){
   var buy=el("div");buy.setAttribute("data-buybox",p.slug);h.appendChild(buy);
   if(safe(p.demo_url)){var d=link("tpl-btn",p.demo_url,en?"View demo":"Lihat Demo");d.target="_blank";d.rel="noopener";h.appendChild(d)}
   box.appendChild(h);
-  if(safe(p.image_url)){var s=el("section"),w=el("div");w.style.maxWidth="420px";w.appendChild(picture(p));s.appendChild(el("h2","",en?"Preview":"Pratinjau"));s.appendChild(w);box.appendChild(s)}
+  if(safe(p.image_url)||shots(p).length){var s=el("section"),w=el("div","tpl-shots");w.setAttribute("data-previews",p.slug);
+    if(safe(p.image_url)){var fg=el("figure","tpl-fig");fg.appendChild(picture(p));w.appendChild(fg)}
+    s.appendChild(el("h2","",en?"Preview":"Pratinjau"));s.appendChild(w);box.appendChild(s);gallery(w,p)}
   var f=String(p.features||"").split("\n").map(function(x){return x.trim()}).filter(Boolean);
   if(f.length){var s2=el("section"),u=el("ul");s2.appendChild(el("h2","",en?"Features":"Fitur"));f.forEach(function(x){u.appendChild(el("li","",x))});s2.appendChild(u);box.appendChild(s2)}
 }
@@ -50,6 +67,7 @@ var mine=T.sb.from("tpl_products").select("*").eq("is_active",true).order("sort"
   var box=document.getElementById("produk");
   if(r.error){if(box)box.textContent=en?"Failed to load. Reload the page.":"Gagal memuat. Muat ulang halaman.";return}
   if(box)detail(box,r.data);else list(r.data);
+  shotsAll(r.data);
 },function(){});
 window.TPL_READY=Promise.all([prev,mine]);
 })();
