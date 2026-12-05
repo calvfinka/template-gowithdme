@@ -18,6 +18,11 @@ function card(p){
   return c}
 function list(rows){
   var g=document.querySelector(".tpl-list");if(!g)return;
+  /* kartu statis yang produknya belum aktif: jangan tawarkan tombol Beli */
+  [].forEach.call(g.querySelectorAll("[data-product]"),function(old){
+    if(rows.some(function(p){return p.slug===old.getAttribute("data-product")}))return;
+    var b=old.querySelector(".tpl-btn-pri");if(b){b.textContent=en?"Coming soon":"Segera hadir";b.removeAttribute("href");b.setAttribute("aria-disabled","true");b.style.opacity=".55"}
+  });
   rows.forEach(function(p){
     if(p.slug==="gwm-majalah")return;
     var old=g.querySelector('[data-product="'+p.slug+'"]');
