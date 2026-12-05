@@ -14,13 +14,16 @@ T.download=function(btn){
   return T.session().then(function(s){
     if(!s){location.href=T.loginUrl(self+"?dl="+slug+"@"+ver);return}
     var old=btn.textContent;btn.disabled=true;btn.textContent=L.wait;
-    return sb.rpc("tpl_download",{p_slug:slug,p_version:ver}).then(function(r){
-      if(r.error)throw r.error;
-      return sb.storage.from("templates").createSignedUrl(r.data,120,{download:true})
+    return sb.rpc("tpl_get_download",{p_slug:slug,p_version:ver}).then(function(r){
+      if(r.error&&/PGRST202|tpl_get_download/.test((r.error.code||"")+" "+(r.error.message||""))){   // SQL penjualan belum dijalankan: cara lama
+        return sb.rpc("tpl_download",{p_slug:slug,p_version:ver}).then(function(r2){if(r2.error)throw r2.error;return{bucket:"templates",path:r2.data}})}
+      if(r.error)throw r.error;return r.data
+    }).then(function(f){
+      return sb.storage.from(f.bucket).createSignedUrl(f.path,120,{download:true})
     }).then(function(r){
       if(r.error)throw r.error;
       var a=document.createElement("a");a.href=r.data.signedUrl;a.download="";document.body.appendChild(a);a.click();a.remove()
-    }).catch(function(e){alert(L.fail+(e.message||e))}).then(function(){btn.disabled=false;btn.textContent=old})
+    }).catch(function(e){if(/purchase_required/.test(e&&e.message||"")){location.href=(en?"/en/":"/")+"beli.html?slug="+encodeURIComponent(slug);return}alert(L.fail+(e.message||e))}).then(function(){btn.disabled=false;btn.textContent=old})
   })
 };
 function boot(){

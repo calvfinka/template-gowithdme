@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 Disallow: /login.html
+Disallow: /beli.html
+Disallow: /pesanan.html
+Disallow: /akun.html
+Disallow: /detail-berbayar-contoh.html
+Disallow: /en/beli.html
+Disallow: /en/pesanan.html
+Disallow: /en/akun.html
+Disallow: /en/detail-berbayar-contoh.html
 Sitemap: https://template.gowithdme.com/sitemap.xml

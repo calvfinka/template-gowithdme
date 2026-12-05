@@ -4,7 +4,7 @@ var d=document,r=d.documentElement,$=function(i){return d.getElementById(i)},en=
 $("menuBtn").onclick=function(){this.setAttribute("aria-expanded",d.body.classList.toggle("nav-open"))};
 d.addEventListener("click",function(e){if(!e.target.closest(".nav,#menuBtn"))d.body.classList.remove("nav-open")});
 $("themeBtn").onclick=function(){var t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("gwm-theme",t)}catch(e){}};
-var P=[[b,en?"All templates":"Semua template","template blogger gratis free unduh download"],[b+"gwm-majalah.html","GWM Magazine","majalah magazine detail demo pasang install fitur"],[b+"patch.html",en?"Patch notes":"Versi lama dan patch notes","versi version changelog update"]];
+var P=[[b,en?"All templates":"Semua template","template blogger gratis free unduh download"],[b+"gwm-majalah.html","GWM Magazine","majalah magazine detail demo pasang install fitur"],[b+"akun.html",en?"My purchases":"Pembelian saya","license lisensi pesanan order akun account beli buy invoice"],[b+"lisensi.html",en?"License & refunds":"Lisensi & refund","refund syarat terms lisensi license"],[b+"patch.html",en?"Patch notes":"Versi lama dan patch notes","versi version changelog update"]];
 var dlg=$("sd"),q=$("sq"),out=$("sres");
 function draw(){var k=q.value.trim().toLowerCase(),h=P.filter(function(p){return(p[1]+" "+p[2]).toLowerCase().indexOf(k)>-1});
   out.innerHTML=h.length?h.map(function(p){return'<a href="'+p[0]+'"><b>'+p[1]+'</b></a>'}).join(""):'<div class="sp-none">'+(en?"No match. Try another word.":"Tidak ketemu. Coba kata lain.")+'</div>'}

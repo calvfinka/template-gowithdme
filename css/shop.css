@@ -1,0 +1,62 @@
+/* Halaman penjualan: checkout, pesanan, akun, kotak beli. Memakai token dari docs.css. */
+.shop .legal{max-width:760px}
+.shop h1{margin-bottom:8px}
+.sh-card{border:1px solid var(--cb);border-radius:16px;padding:20px;margin:18px 0;background:var(--bg)}
+.sh-card h2,.sh-card h3{margin:0 0 10px;font-size:18px}
+.sh-card p{margin:0 0 10px}
+.sh-row{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.sh-row:last-child{border-bottom:0}
+.sh-row span{color:var(--mute)}
+.sh-row b{text-align:right;overflow-wrap:break-word}
+.sh-row span{min-width:0}
+.sh-total{font-size:19px;font-weight:800}
+.sh-total span{color:var(--ink)}
+.sh-form{display:grid;gap:14px}
+.sh-form label.f{display:grid;gap:6px;font-weight:700;font-size:14px}
+.sh-form input[type=text],.sh-form input[type=url],.sh-form input[type=file]{height:46px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:var(--side);color:var(--ink);font:16px var(--f);width:100%}
+.sh-form input[type=file]{padding:10px 12px;height:auto}
+.sh-form small{font-weight:400;color:var(--mute);font-size:13px}
+.sh-coupon{display:flex;gap:8px}.sh-coupon input{flex:1}
+.sh-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sh-m{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600}
+.sh-m input{margin-top:4px;accent-color:var(--brand)}
+.sh-m small{display:block;font-weight:400}
+.sh-m:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.sh-m.off{opacity:.5;cursor:not-allowed}
+.sh-ck{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.sh-ck input{margin-top:4px;accent-color:var(--brand)}
+.sh-msg{min-height:20px;font-size:14px;margin:0}
+.sh-msg.err{color:var(--err)}.sh-msg.ok{color:var(--ok)}
+.sh-badge{display:inline-block;font:700 12px var(--f);padding:3px 10px;border-radius:99px;background:var(--hover);color:var(--mute);vertical-align:middle}
+.sh-badge.ok{background:var(--brand-soft);color:var(--brand)}
+.sh-badge.warn{background:var(--warn-bg);color:var(--warn)}
+.sh-badge.err{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--err)}
+.sh-pay{display:grid;gap:10px;margin:12px 0}
+.sh-copy{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--side)}
+.sh-copy div{min-width:0}.sh-copy small{display:block;color:var(--mute);font-size:12.5px}
+.sh-copy b{font:700 17px var(--mono);overflow-wrap:anywhere}
+.sh-copy.big b{font-size:22px;color:var(--brand)}
+.sh-copy button{flex:none;min-height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 13px var(--f);cursor:pointer}
+.sh-qr{display:block;max-width:260px;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;margin:6px 0;background:#fff}
+.sh-steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;counter-reset:s}
+.sh-steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;margin:0;color:var(--mute);font-size:14.5px}
+.sh-steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:99px;display:grid;place-items:center;font:700 12px var(--f);background:var(--hover);color:var(--mute)}
+.sh-steps li.on{color:var(--ink);font-weight:700}.sh-steps li.on::before{background:var(--brand);color:var(--brand-ink)}
+.sh-steps li.done::before{content:"✓";background:var(--brand-soft);color:var(--brand)}
+.sh-key{font:700 18px var(--mono);letter-spacing:.04em}
+.sh-ok{border-color:var(--brand);background:var(--brand-soft)}
+.sh-list{display:grid;gap:12px}
+.sh-item{border:1px solid var(--cb);border-radius:14px;padding:14px 16px}
+.sh-item h3{margin:0 0 4px;font-size:16px}
+.sh-item .meta{color:var(--mute);font-size:13.5px;margin:0}
+.sh-item .tpl-cta{margin:10px 0 0}
+.sh-empty{color:var(--mute)}
+.sh-count{font:700 16px var(--mono)}
+/* kotak beli di halaman detail */
+.buybox{border:1px solid var(--cb);border-radius:16px;padding:18px 20px;margin:14px 0;max-width:420px;background:var(--bg)}
+.bb-price{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.bb-price b{font-size:30px;letter-spacing:-.02em}.bb-price s{color:var(--faint)}
+.bb-perks{list-style:none;padding:0;margin:0 0 14px}.bb-perks li{margin:0 0 6px;font-size:14.5px;padding-left:22px;position:relative}
+.bb-perks li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}
+.bb-note,.bb-soon{margin:10px 0 0;color:var(--mute);font-size:13.5px}
+.cta-full{width:100%}
+@media(max-width:520px){.sh-copy{flex-direction:column;align-items:stretch}.sh-coupon{flex-direction:column}.sh-coupon input{flex:none;width:100%}}
