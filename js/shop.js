@@ -53,7 +53,7 @@ S.owned=function(){
 S.latest=function(slug){
   return sb.from("tpl_versions").select("version").eq("slug",slug).order("release_date",{ascending:false}).limit(5).then(function(r){
     var v=(r.data||[]).slice().sort(function(a,b){return b.version.localeCompare(a.version,undefined,{numeric:true})})[0];return v?v.version:null},function(){return null})};
-S.buyUrl=function(slug){return S.pre+"beli.html?slug="+encodeURIComponent(slug)};
+S.buyUrl=function(slug){return "/checkout.html?slug="+encodeURIComponent(slug)};
 
 /* Tombol di daftar/detail: produk berbayar yang belum dimiliki -> tombol Beli */
 function enhanceButtons(){
