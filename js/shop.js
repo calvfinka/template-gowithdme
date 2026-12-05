@@ -65,7 +65,8 @@ function enhanceButtons(){
       var a=document.createElement("a");a.className=b.className;a.href=S.buyUrl(p.slug);a.textContent=TXT.buy+" "+S.rp(p.price_idr);b.replaceWith(a)});
     [].forEach.call(document.querySelectorAll(".tpl-card .tpl-meta"),function(m){
       var c=m.closest(".tpl-card"),btn=c&&c.querySelector("[data-slug],a[href*='beli.html']");var slug=btn&&(btn.dataset.slug||(/slug=([a-z0-9-]+)/.exec(btn.href)||[])[1]);
-      var p=slug&&prods[slug];if(p&&p.price_idr>0&&!/Rp\d/.test(m.textContent))m.textContent=m.textContent+" · "+S.rp(p.price_idr)});
+      var p=slug&&prods[slug];if(p&&p.price_idr>0&&!/Rp\d/.test(m.textContent))m.textContent=m.textContent+" · "+S.rp(p.price_idr);
+      if(p&&c.hasAttribute("data-product"))S.latest(slug).then(function(v){if(v)m.textContent=m.textContent.replace(/^v[\d.]+/,"v"+v)})});
   })}
 /* Kotak beli untuk halaman detail produk berbayar: <div data-buybox="slug"></div> */
 function buyboxes(){

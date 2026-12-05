@@ -10,8 +10,8 @@ function render(rows){
   rows.sort(function(a,b){return String(b.release_date).localeCompare(a.release_date)||b.version.localeCompare(a.version,undefined,{numeric:true})});
   var top=rows.filter(function(r){return r.is_latest})[0]||rows[0];
   var line=(en?"Version ":"Versi ")+top.version+(en?" · XML file · released ":" · berkas XML · dirilis ")+date(top.release_date);
-  document.querySelectorAll(".tpl-card .tpl-meta").forEach(function(p){p.textContent="v"+top.version+" · "+date(top.release_date)});
-  document.querySelectorAll("[data-dl]").forEach(function(b){b.dataset.ver=top.version});
+  document.querySelectorAll(".tpl-card .tpl-meta").forEach(function(p){var c=p.closest(".tpl-card"),own=c&&c.getAttribute("data-product");if(own&&own!==SLUG)return;p.textContent="v"+top.version+" · "+date(top.release_date)});
+  document.querySelectorAll("[data-dl]").forEach(function(b){if(b.dataset.slug&&b.dataset.slug!==SLUG)return;b.dataset.ver=top.version});
   var note=document.getElementById("dlnote");
   if(note&&note.nextElementSibling)note.nextElementSibling.textContent=line;
   var chg=document.querySelector(".tpl-chg");
