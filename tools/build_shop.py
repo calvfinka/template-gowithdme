@@ -23,6 +23,7 @@ def nav(l, active, other_path):
     t = NAV_T[l]; p = "/en/" if l == "en" else "/"
     def a(href, label, key): return '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if key == active else "", label)
     return ('<nav class="nav" aria-label="Menu">' + a(p, t["all"], "all") + '<h4>%s</h4>' % t["gwm"] + a(p + "gwm-majalah.html", t["det"], "det") + a(p + "patch.html", t["pat"], "pat")
+        + '<h4>GWM Drama</h4>' + a(p + "gwm-drama.html", t["det"], "drama")
         + '<h4>%s</h4>' % t["acc"] + a(p + "akun.html", t["mine"], "mine") + a(p + "lisensi.html", t["lic"], "lic")
         + '<h4>%s</h4><a href="https://docs.gowithdme.com">Docs</a><a href="%s">%s</a></nav>' % (t["more"], other_path or t["otherhref"], t["other"]))
 
