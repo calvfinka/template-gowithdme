@@ -39,3 +39,9 @@ button.top-link{background:none;border:0;font-family:var(--f);cursor:pointer}
 .tpl-stick{display:none}
 @media(max-width:700px){.tpl-stick{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:48px;align-items:center;justify-content:center;border-radius:14px;background:var(--brand,#0E5A46);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}.tpl-stick.off{opacity:0;pointer-events:none;transform:translateY(12px)}}
 .tpl-steps li>b{display:block;margin-bottom:4px}
+
+.tpl-demo{margin:12px 0 0}.tpl-demo[hidden]{display:none}.tpl-demo .tpl-btn{width:100%;max-width:434px}
+/* Galeri pratinjau: kolom otomatis di PC, geser samping di HP */
+.tpl-shots{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));max-width:none;align-items:start;gap:14px}
+.tpl-fig img{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
+@media(max-width:700px){.tpl-shots{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 8px;scrollbar-width:thin}.tpl-fig{flex:0 0 72%;scroll-snap-align:start}}

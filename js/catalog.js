@@ -23,6 +23,10 @@ function gallery(box,p){
   return true}
 function shotsAll(rows){[].forEach.call(document.querySelectorAll("[data-previews]"),function(b){
   var p=rows.filter(function(x){return x.slug===b.getAttribute("data-previews")})[0];if(p)gallery(b,p)})}
+/* Tombol Lihat Demo untuk halaman statis: <p data-demo="slug" hidden></p>. Alamatnya dari tpl_products.demo_url (diatur di panel admin). */
+function demos(rows){[].forEach.call(document.querySelectorAll("[data-demo]"),function(b){
+  var p=rows.filter(function(x){return x.slug===b.getAttribute("data-demo")})[0],u=p&&safe(p.demo_url);
+  if(!u)return;b.textContent="";var a=link("tpl-btn",u,(en?"View live demo":"Lihat demo langsung")+" ↗");a.target="_blank";a.rel="noopener";b.appendChild(a);b.hidden=false})}
 function buyText(p){return p.price_idr>0?(en?"Buy ":"Beli ")+rp(p.price_idr):(en?"View":"Lihat")}
 function buyUrl(p){return p.price_idr>0?pre+"beli.html?slug="+encodeURIComponent(p.slug):page(p)}
 function card(p){
@@ -67,7 +71,7 @@ var mine=T.sb.from("tpl_products").select("*").eq("is_active",true).order("sort"
   var box=document.getElementById("produk");
   if(r.error){if(box)box.textContent=en?"Failed to load. Reload the page.":"Gagal memuat. Muat ulang halaman.";return}
   if(box)detail(box,r.data);else list(r.data);
-  shotsAll(r.data);
+  shotsAll(r.data);demos(r.data);
 },function(){});
 window.TPL_READY=Promise.all([prev,mine]);
 })();
