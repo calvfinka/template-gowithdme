@@ -13,9 +13,9 @@ def sec(h, body, i=None): return '<section%s><h2%s>%s</h2>%s</section>' % (' ari
 
 C = {
 "id": dict(
- title="Cara Pasang Template GWM Drama v4.2 | GoWithDME",
- desc="Panduan pasang template GWM Drama v4.2 di Blogger, langkah demi langkah, tanpa perlu bisa coding.",
- h1="Cara Pasang Template GWM Drama v4.2",
+ title="Cara Pasang Template GWM Drama v5.3 | GoWithDME",
+ desc="Panduan pasang template GWM Drama v5.3 di Blogger, langkah demi langkah, tanpa perlu bisa coding.",
+ h1="Cara Pasang Template GWM Drama v5.3",
  lead="Tidak perlu bisa coding. Ikuti 4 langkah ini, kira-kira 5 menit. Kamu cuma butuh <b>file template</b> dan <b>kunci lisensi</b> dari pembelianmu.",
  body=[
   sec("Sebelum mulai", "<ul><li>Pembayaran kamu sudah <b>dikonfirmasi</b> (kamu akan menerima email tanda terima).</li><li>Siapkan <b>kunci lisensi</b> yang bentuknya <code>GWM-XXXX-XXXX-XXXX-XXXX</code>. Ada di email tanda terima dan di halaman <a href=\"/akun.html\">Pembelian saya</a>.</li><li>Punya blog di Blogger. Satu lisensi untuk <b>satu blog</b>, dan template hanya jalan di alamat blog yang kamu tulis saat memesan.</li></ul>", "sebelum"),
@@ -28,9 +28,9 @@ C = {
  ],
  menu="Cara pasang", sq="cara pasang install tutorial panduan kunci lisensi blogger pulihkan restore"),
 "en": dict(
- title="How to Install the GWM Drama v4.2 Template | GoWithDME",
- desc="Step-by-step guide to installing the GWM Drama v4.2 template on Blogger. No coding needed.",
- h1="How to Install the GWM Drama v4.2 Template",
+ title="How to Install the GWM Drama v5.3 Template | GoWithDME",
+ desc="Step-by-step guide to installing the GWM Drama v5.3 template on Blogger. No coding needed.",
+ h1="How to Install the GWM Drama v5.3 Template",
  lead="No coding needed. Follow these 4 steps, about 5 minutes. All you need is the <b>template file</b> and your <b>license key</b>.",
  body=[
   sec("Before you start", "<ul><li>Your payment has been <b>confirmed</b> (you will get a receipt email).</li><li>Have your <b>license key</b> ready. It looks like <code>GWM-XXXX-XXXX-XXXX-XXXX</code> and is in the receipt email and on <a href=\"/en/akun.html\">My purchases</a>.</li><li>A Blogger blog. One license covers <b>one blog</b>, and the template only works on the blog address you gave when ordering.</li></ul>", "sebelum"),

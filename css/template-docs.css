@@ -34,3 +34,8 @@ button.top-link{background:none;border:0;font-family:var(--f);cursor:pointer}
 @media(max-width:400px){.top-link{display:none!important}}
 
 .tpl-fig figcaption{margin-top:6px;font-size:12px;color:var(--mute);text-align:center}.tpl-fig a{display:block}
+
+.tpl-sw{display:flex;flex-wrap:wrap;gap:10px}.tpl-sw span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cb);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:600}.tpl-sw i{width:22px;height:22px;border-radius:50%;display:block}
+.tpl-stick{display:none}
+@media(max-width:700px){.tpl-stick{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:48px;align-items:center;justify-content:center;border-radius:14px;background:var(--brand,#0E5A46);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .2s,transform .2s}.tpl-stick.off{opacity:0;pointer-events:none;transform:translateY(12px)}}
+.tpl-steps li>b{display:block;margin-bottom:4px}
