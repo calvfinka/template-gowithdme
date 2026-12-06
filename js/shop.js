@@ -83,6 +83,7 @@ function buyboxes(){
       el.innerHTML=h+'</div>';
       if(free||own)S.latest(slug).then(function(v){var b=el.querySelector("[data-dl]");if(b&&v)b.dataset.ver=v;else if(b)b.disabled=true})
     })})}
-function boot(){(window.TPL_READY||Promise.resolve()).then(function(){enhanceButtons();buyboxes()})}
+function boot(){var rev=function(){setTimeout(function(){window.gwmReveal&&window.gwmReveal("shop")},30)};
+  (window.TPL_READY||Promise.resolve()).then(function(){enhanceButtons();buyboxes();return Promise.all([S.products(),S.owned()])}).then(rev,rev)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();

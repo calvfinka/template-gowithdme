@@ -232,3 +232,10 @@ dialog.sd::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(3px)}
 .sl em{display:block;margin-top:6px;font-style:normal;font-size:12px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:860px){.top-link.tl-s{display:inline-block;padding:0 4px}.bar .sbtn{margin-left:auto}}
 @media (max-width:420px){.bar{gap:6px;padding:0 12px}.top-link.tl-s{font-size:13px}}
+/* anti-kedip saat pindah halaman (lihat js/theme.js) */
+html.gwm-w-acc #tbAccBtn span,html.gwm-w-acc .mm-login span{visibility:hidden}
+html.gwm-w-shop .tpl-card .tpl-meta,html.gwm-w-shop .tpl-card .tpl-btn-pri,html.gwm-w-shop [data-dl][data-slug],html.gwm-w-shop [data-buybox]{visibility:hidden}
+@view-transition{navigation:auto}
+.bar{view-transition-name:topbar}
+::view-transition-group(root){animation-duration:.14s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

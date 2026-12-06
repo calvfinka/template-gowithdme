@@ -40,7 +40,7 @@ function boot(){
       var span=a.querySelector("span");
       if(s){a.setAttribute("href","#");if(span)span.textContent=L.out;else a.lastChild.textContent=L.out;
         a.addEventListener("click",function(e){e.preventDefault();sb.auth.signOut().then(function(){location.reload()})})}
-      else a.setAttribute("href",T.loginUrl(location.pathname+location.search.replace(/[?&]dl=[^&]*/,"")))})})
+      else a.setAttribute("href",T.loginUrl(location.pathname+location.search.replace(/[?&]dl=[^&]*/,"")))});window.gwmReveal&&window.gwmReveal("acc")})
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 })();

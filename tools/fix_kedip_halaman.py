@@ -58,6 +58,6 @@ for f in glob.glob(os.path.join(R, "*.html")) + glob.glob(os.path.join(R, "en", 
     t = re.sub(r'/css/docs\.css\?v=\d+', '/css/docs.css?v=5', s)
     t = re.sub(r'/js/app\.js\?v=\d+', '/js/app.js?v=6', t)
     t = re.sub(r'/js/shop\.js\?v=\d+', '/js/shop.js?v=3', t)
-    t = re.sub(r'/js/theme\.js(\?v=\d+)?"', '/js/theme.js?v=2"', t)
+    t = re.sub(r'/js/theme\.js(\?v=\d+)?"', '/js/theme.js?v=3"', t)
     if t != s: wr(rel, t); n += 1
 print("cache berkas dinaikkan di", n, "halaman")
