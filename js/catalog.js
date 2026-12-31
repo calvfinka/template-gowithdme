@@ -6,7 +6,7 @@ function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x)n.tex
 function link(c,href,x){var a=el("a",c,x);a.href=href;return a}
 function safe(u){return /^(https:\/\/|\/(?!\/))/.test(u||"")?u:""}
 function rp(n){return "Rp"+Number(n).toLocaleString("id-ID")}
-function page(p){return p.slug==="gwm-drama"?pre+"gwm-drama.html":pre+"produk.html?slug="+encodeURIComponent(p.slug)}
+function page(p){return p.slug==="gwm-drama"?pre+"gwm-drama.html":p.slug==="gwm-lifestyle"&&!en?"/gwm-lifestyle.html":pre+"produk.html?slug="+encodeURIComponent(p.slug)}
 function picture(p){var i=el("img");i.src=safe(p.image_url);i.alt=p.name;i.loading="lazy";i.style.cssText="width:100%;height:auto;border-radius:10px";return i}
 /* Pratinjau dari kolom tpl_products.previews ([{url,caption,sort}]). Bila kosong, gambar bawaan di HTML tetap tampil. */
 function shots(p){var a=p&&p.previews;if(!Array.isArray(a))return[];
