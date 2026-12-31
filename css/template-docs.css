@@ -45,3 +45,14 @@ button.top-link{background:none;border:0;font-family:var(--f);cursor:pointer}
 .tpl-shots{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));max-width:none;align-items:start;gap:14px}
 .tpl-fig img{box-shadow:0 8px 24px -14px rgba(0,0,0,.35)}
 @media(max-width:700px){.tpl-shots{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 8px;scrollbar-width:thin}.tpl-fig{flex:0 0 72%;scroll-snap-align:start}}
+
+/* Katalog template: sampul 4:3 utuh, kartu sama tinggi, tombol rata bawah */
+.tpl .legal:has(.tpl-list){max-width:1080px}
+.tpl-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.tpl-list .tpl-card{display:flex;flex-direction:column;gap:8px;padding:14px;min-width:0;transition:border-color .2s}
+.tpl-list .tpl-card:hover{border-color:var(--mute)}
+.tpl-list .tpl-card>a{display:block;margin-bottom:6px}
+.tpl-list .tpl-card img{display:block;width:100%;height:auto!important;aspect-ratio:4/3;object-fit:contain;border:1px solid var(--line);border-radius:10px}
+.tpl-list .tpl-card .ic{display:none}
+.tpl-list .tpl-card .tpl-cta{margin:auto 0 0;padding-top:8px;flex-wrap:nowrap;gap:8px}
+.tpl-list .tpl-card .tpl-cta>*{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;margin:0}
