@@ -43,7 +43,9 @@ function list(rows){
     var b=old.querySelector(".tpl-btn-pri");if(b){b.textContent=en?"Coming soon":"Segera hadir";b.removeAttribute("href");b.setAttribute("aria-disabled","true");b.style.opacity=".55"}
   });
   rows.forEach(function(p){
-    if(p.slug==="gwm-majalah")return;
+    if(p.slug==="gwm-majalah"){var m=g.querySelector('[data-product="gwm-majalah"] img')||g.querySelector('img[alt="GWM Magazine"]');
+      if(m&&safe(p.image_url)){var w=m.parentNode;if(w.tagName==="PICTURE")[].slice.call(w.querySelectorAll("source")).forEach(function(x){x.remove()});m.removeAttribute("width");m.removeAttribute("height");m.src=p.image_url}
+      return}
     var old=g.querySelector('[data-product="'+p.slug+'"]');
     if(!old)return g.appendChild(card(p));
     var b=old.querySelector(".tpl-btn-pri");if(b){b.textContent=buyText(p);b.href=buyUrl(p)}
