@@ -17,12 +17,12 @@ function card(r){var c=el("div",null,"rv-card");c.appendChild(el("div",stars(r.r
 
 function seo(d){
   [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'),function(s){
-    try{var j=JSON.parse(s.textContent);if(j["@type"]!=="Product")return;
+    try{var root=JSON.parse(s.textContent),j=(root["@graph"]||[root]).filter(function(x){return x["@type"]==="Product"||x["@type"]==="SoftwareApplication"})[0];if(!j)return;
       if(d.count>0){
         j.aggregateRating={"@type":"AggregateRating",ratingValue:d.average,reviewCount:d.count,bestRating:5,worstRating:1};
         j.review=d.items.slice(0,5).map(function(r){return{"@type":"Review",author:{"@type":"Person",name:r.name},datePublished:r.created_at.slice(0,10),reviewBody:r.body,reviewRating:{"@type":"Rating",ratingValue:r.rating,bestRating:5,worstRating:1}}});
       }else{delete j.aggregateRating;delete j.review}
-      s.textContent=JSON.stringify(j);
+      s.textContent=JSON.stringify(root);
     }catch(e){}
   });
 }
@@ -62,7 +62,8 @@ var seq=0;
 function load(){
   var my=++seq;
   sb.rpc("tpl_review_page",{p_slug:slug}).then(function(r){
-    if(my!==seq||r.error||!r.data)return;
+    if(my!==seq)return;
+    if(r.error||!r.data){box.textContent=t("Ulasan belum bisa dimuat.","Reviews could not be loaded.");return}
     var d=r.data;box.textContent="";
     box.appendChild(el("h2",t("Ulasan pembeli","Buyer reviews")));
     if(d.count>0){var h=el("p");h.appendChild(el("span",stars(d.average),"rv-s"));h.appendChild(document.createTextNode(" "+d.average+" / 5 · "+d.count+t(" ulasan"," reviews")));box.appendChild(h)}
