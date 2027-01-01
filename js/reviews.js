@@ -3,8 +3,8 @@
 "use strict";
 var slug=(location.pathname.split("/").pop()||"").replace(/\.html$/,"");
 var host=document.querySelector("main");
-if(!host||!slug||!window.supabase||!window.IB_CONFIG)return;
-var sb=window.sb||window.supabase.createClient(IB_CONFIG.SUPABASE_URL,IB_CONFIG.SUPABASE_ANON_KEY);
+if(!host||!slug||!window.T||!window.T.sb)return;
+var sb=window.T.sb;
 var en=document.documentElement.lang==="en";
 function t(id,e){return en?e:id}
 function el(tag,text,cls){var n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
